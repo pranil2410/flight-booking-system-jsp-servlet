@@ -1,0 +1,130 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database met_airlines;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use met_airlines;
+Database changed
+mysql> create table user (
+    -> id int primary key auto_increment,
+    -> name varchar(100) not null,
+    -> email varchar(100) unique not null,
+    -> password varchar(255) not null
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc user;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| id       | int          | NO   | PRI | NULL    | auto_increment |
+| name     | varchar(100) | NO   |     | NULL    |                |
+| email    | varchar(100) | NO   | UNI | NULL    |                |
+| password | varchar(255) | NO   |     | NULL    |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.01 sec)
+
+mysql> create table flight (
+    ->     id int primary key auto_increment,
+    ->     flight_number varchar(20) not null,
+    ->     `from` varchar(100) not null,
+    ->     `to` varchar(100) not null,
+    ->     date date not null,
+    ->     flight_time time not null,
+    ->     price double not null
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> desc flight
+    -> ;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| id            | int          | NO   | PRI | NULL    | auto_increment |
+| flight_number | varchar(20)  | NO   |     | NULL    |                |
+| from          | varchar(100) | NO   |     | NULL    |                |
+| to            | varchar(100) | NO   |     | NULL    |                |
+| date          | date         | NO   |     | NULL    |                |
+| flight_time   | time         | NO   |     | NULL    |                |
+| price         | double       | NO   |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+7 rows in set (0.00 sec)
+
+mysql> create table booking (
+    ->     id int primary key auto_increment,
+    ->     user_id int not null,
+    ->     flight_id int not null,
+    ->     booking_date timestamp default current_timestamp,
+    ->     foreign key (user_id) references user(id) on delete cascade,
+    ->     foreign key (flight_id) references flight(id) on delete cascade
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> desc booking;
++--------------+-----------+------+-----+-------------------+-------------------+
+| Field        | Type      | Null | Key | Default           | Extra             |
++--------------+-----------+------+-----+-------------------+-------------------+
+| id           | int       | NO   | PRI | NULL              | auto_increment    |
+| user_id      | int       | NO   | MUL | NULL              |                   |
+| flight_id    | int       | NO   | MUL | NULL              |                   |
+| booking_date | timestamp | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++--------------+-----------+------+-----+-------------------+-------------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> insert into flight (flight_number, `from`, `to`, date, flight_time, price) values
+    -> ('ma101', 'mumbai', 'delhi', '2026-12-25', '08:30:00', 4500.00),
+    -> ('ma102', 'mumbai', 'delhi', '2026-12-25', '14:15:00', 5200.00),
+    -> ('ma201', 'delhi', 'bangalore', '2026-12-26', '10:00:00', 6100.00),
+    -> ('ma305', 'mumbai', 'pune', '2026-12-25', '19:45:00', 2500.00);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> show tables;
++------------------------+
+| Tables_in_met_airlines |
++------------------------+
+| booking                |
+| flight                 |
+| user                   |
++------------------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from flight;
++----+---------------+--------+-----------+------------+-------------+-------+
+| id | flight_number | from   | to        | date       | flight_time | price |
++----+---------------+--------+-----------+------------+-------------+-------+
+|  1 | ma101         | mumbai | delhi     | 2026-12-25 | 08:30:00    |  4500 |
+|  2 | ma102         | mumbai | delhi     | 2026-12-25 | 14:15:00    |  5200 |
+|  3 | ma201         | delhi  | bangalore | 2026-12-26 | 10:00:00    |  6100 |
+|  4 | ma305         | mumbai | pune      | 2026-12-25 | 19:45:00    |  2500 |
++----+---------------+--------+-----------+------------+-------------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from user;
++----+--------+----------------------+----------+
+| id | name   | email                | password |
++----+--------+----------------------+----------+
+|  1 | pranil | pranil2410@gmail.com | pranil   |
++----+--------+----------------------+----------+
+1 row in set (0.00 sec)
+
+mysql> select * from booking;
++----+---------+-----------+---------------------+
+| id | user_id | flight_id | booking_date        |
++----+---------+-----------+---------------------+
+|  1 |       1 |         1 | 2026-12-18 11:25:17 |
++----+---------+-----------+---------------------+
+1 row in set (0.00 sec)
